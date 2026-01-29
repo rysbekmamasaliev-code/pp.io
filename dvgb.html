@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оружейный склад</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Фоновые элементы -->
+        <div class="grid-lines"></div>
+        <div class="particles"></div>
+        
+        <!-- Анимированные лампы -->
+        <div class="lamp lamp1"></div>
+        <div class="lamp lamp2"></div>
+        <div class="lamp lamp3"></div>
+        
+        <!-- Охрана (двигающийся персонаж) -->
+        <div class="guard">
+            <div class="guard-body">
+                <div class="guard-head"></div>
+                <div class="guard-arm"></div>
+            </div>
+            <div class="shadow"></div>
+        </div>
+        
+        <!-- Основной интерфейс -->
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> СЕКТОР 07: ОРУЖЕЙНЫЙ СКЛАД</h1>
+            <div class="status">
+                <span class="status-indicator active"></span>
+                <span>ОХРАНА АКТИВНА</span>
+            </div>
+        </header>
+        
+        <main>
+            <div class="weapon-rack">
+                <h2><i class="fas fa-gun"></i> СТЕНД С ОРУЖИЕМ</h2>
+                <div class="weapons">
+                    <div class="weapon" data-weapon="pistol">
+                        <div class="weapon-icon"><i class="fas fa-gun"></i></div>
+                        <span>ПИСТОЛЕТ XM-9</span>
+                        <div class="ammo-bar" style="--ammo: 80%;"></div>
+                    </div>
+                    <div class="weapon" data-weapon="rifle">
+                        <div class="weapon-icon"><i class="fas fa-rifle"></i></div>
+                        <span>АВТОМАТ АК-12</span>
+                        <div class="ammo-bar" style="--ammo: 45%;"></div>
+                    </div>
+                    <div class="weapon" data-weapon="sniper">
+                        <div class="weapon-icon"><i class="fas fa-crosshairs"></i></div>
+                        <span>СНАЙПЕРСКАЯ ВИНТОВКА</span>
+                        <div class="ammo-bar" style="--ammo: 30%;"></div>
+                    </div>
+                    <div class="weapon" data-weapon="shotgun">
+                        <div class="weapon-icon"><i class="fas fa-explosion"></i></div>
+                        <span>ДРОБОВИК МОЩНЫЙ</span>
+                        <div class="ammo-bar" style="--ammo: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="control-panel">
+                <h2><i class="fas fa-terminal"></i> ПАНЕЛЬ УПРАВЛЕНИЯ</h2>
+                <div class="controls">
+                    <button class="btn" id="alarmBtn">
+                        <i class="fas fa-bell"></i> ТРЕВОГА
+                    </button>
+                    <button class="btn" id="lightsBtn">
+                        <i class="fas fa-lightbulb"></i> ОСВЕЩЕНИЕ
+                    </button>
+                    <button class="btn" id="guardBtn">
+                        <i class="fas fa-user-shield"></i> ВЫЗВАТЬ ОХРАНУ
+                    </button>
+                    <button class="btn" id="scanBtn">
+                        <i class="fas fa-satellite-dish"></i> СКАНИРОВАТЬ
+                    </button>
+                </div>
+                <div class="logs">
+                    <h3>ЖУРНАЛ СОБЫТИЙ:</h3>
+                    <ul id="logList">
+                        <li>Система активирована. Добро пожаловать.</li>
+                        <li>Все системы функционируют нормально.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="monitors">
+                <div class="monitor">
+                    <div class="monitor-screen">
+                        <div class="scan-line"></div>
+                        <div class="camera-feed">
+                            <div class="camera-dot"></div>
+                            <div class="camera-dot"></div>
+                            <div class="camera-dot"></div>
+                        </div>
+                    </div>
+                    <p>КАМЕРА №1</p>
+                </div>
+                <div class="monitor">
+                    <div class="monitor-screen">
+                        <div class="radar">
+                            <div class="radar-center"></div>
+                            <div class="radar-line"></div>
+                            <div class="radar-dot" style="--angle: 30deg;"></div>
+                            <div class="radar-dot" style="--angle: 150deg;"></div>
+                            <div class="radar-dot" style="--angle: 270deg;"></div>
+                        </div>
+                    </div>
+                    <p>РАДАР СИСТЕМЫ</p>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Футер -->
+        <footer>
+            <div class="security-level">
+                <i class="fas fa-lock"></i>
+                УРОВЕНЬ БЕЗОПАСНОСТИ: <span class="level-high">МАКСИМАЛЬНЫЙ</span>
+            </div>
+            <div class="clock" id="clock">--:--:--</div>
+        </footer>
+    </div>
+    
+    <!-- Аудио для эффектов -->
+    <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" preload="auto"></audio>
+    <audio id="alarmSound" src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" preload="auto"></audio>
+    
+    <script src="hg.js"></script>
+</body>
+</html>
